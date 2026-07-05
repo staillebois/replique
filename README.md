@@ -78,7 +78,7 @@ npm run lint      # ESLint
 
 - [`SPECS.md`](./SPECS.md) — Architecture, types, API details
 - [`TASKS.md`](./TASKS.md) — Implementation tickets and validation
-- [`SETUP.md`](./SETUP.md) — Exact setup commands
+
 
 ## License
 
