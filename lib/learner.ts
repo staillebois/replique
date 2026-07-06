@@ -40,15 +40,26 @@ export async function learnStyle(emails: EmailMessage[], model: string): Promise
   const prompt = buildLearnPrompt(emailTexts);
   const response = await callOllama(prompt, model);
 
+  const normalizedTone = (t: string) => {
+    const lower = t.toLowerCase();
+    if (lower.includes('formal')) return 'formal';
+    if (lower.includes('casual') || lower.includes('informal')) return 'casual';
+    return 'neutral';
+  };
+
   try {
     const jsonStr = extractJson(response);
     const parsed = JSON.parse(jsonStr);
+
+    const traits = parsed.traits || parsed.trait || parsed.stylistic_traits || parsed.style_traits || [];
+    const avgLength = parsed.avgLength ?? parsed.avg_length ?? parsed.average_length ?? parsed.average_sentence_length ?? 0;
+
     return {
-      tone: parsed.tone || 'neutral',
-      greeting: parsed.greeting || '',
-      signature: parsed.signature || '',
-      avgLength: typeof parsed.avgLength === 'number' ? parsed.avgLength : parsed.avg_length || 0,
-      traits: Array.isArray(parsed.traits) ? parsed.traits : [],
+      tone: parsed.tone ? normalizedTone(parsed.tone) : 'neutral',
+      greeting: parsed.greeting || parsed.greeting_pattern || '',
+      signature: parsed.signature || parsed.signature_pattern || '',
+      avgLength: typeof avgLength === 'number' ? avgLength : parseInt(String(avgLength), 10) || 0,
+      traits: Array.isArray(traits) ? traits : [],
       sample: emails[0]?.text || '',
     };
   } catch {

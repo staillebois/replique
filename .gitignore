@@ -42,5 +42,7 @@ next-env.d.ts
 
 # replique
 replique.db
+replique.db-shm
+replique.db-wal
 .env.local
 .env.*.local

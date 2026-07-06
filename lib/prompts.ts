@@ -5,9 +5,14 @@ export const LEARN_PROMPT = `Analyze the following email sent by the user and ex
 Email:
 {email_text}
 
-Extract: tone (formal/casual/neutral), greeting pattern, signature pattern,
-average sentence length, vocabulary style, key stylistic traits.
-Return a concise JSON object.`;
+Return a JSON object with exactly these keys:
+- "tone": "formal", "casual", or "neutral"
+- "greeting": the greeting phrase used (e.g., "Hi", "Hello", "Dear")
+- "signature": the signature phrase used (e.g., "Best regards", "Cheers")
+- "avgLength": average sentence length in words (number)
+- "traits": array of stylistic trait strings (e.g., ["concise", "professional", "uses bullet points"])
+
+Only return the JSON object, no other text.`;
 
 export function buildLearnPrompt(emailText: string): string {
   return LEARN_PROMPT.replace('{email_text}', emailText);
